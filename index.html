@@ -58,10 +58,10 @@ async function doForgot(){const e=$("fe").value.trim().toLowerCase();if(!e){$("f
 try{await fetch(GAS,{method:"POST",body:JSON.stringify({a:"resend",email:e})});$("fm").textContent="If that email is approved, the passcode has been sent."}catch(x){$("fm").textContent="Could not send. Please try again."}}
 async function start(){app.innerHTML='<div class="card">Loading…</div>';
 try{const j=await api("roster");if(!j.ok){F=null;sessionStorage.removeItem("ps_f");login("Please sign in again.");return}R=j}catch(e){login("Could not load the roster.");return}form()}
-function top(t){return `<div class="tabs"><button class="${t=="n"?"":"o"}" onclick="form()">New report</button><button class="${t=="m"?"":"o"}" onclick="mine()">My sessions</button><button class="o" onclick="out()">Sign out</button></div>`}
+function tabs_(t){return `<div class="tabs"><button class="${t=="n"?"":"o"}" onclick="form()">New report</button><button class="${t=="m"?"":"o"}" onclick="mine()">My sessions</button><button class="o" onclick="out()">Sign out</button></div>`}
 function out(){sessionStorage.removeItem("ps_f");F=null;login()}
 function form(){AT=[];const t=new Date().toISOString().slice(0,10);
-app.innerHTML=top("n")+`<div class="card"><label>Date</label><input id="d" type="date" value="${t}">
+app.innerHTML=tabs_("n")+`<div class="card"><label>Date</label><input id="d" type="date" value="${t}">
 <label>Course</label><select id="c" onchange="cs()">${R.courses.map(c=>`<option value="${esc(c.name)}" data-l="${c.lessons}">${esc(c.name)}</option>`).join("")}</select>
 <div class="r"><div><label>Setting</label><select id="s"><option>Group</option><option>One-on-one</option></select></div><div><label>Mode</label><select id="mo"><option>In person</option><option>Online</option><option>Hybrid</option></select></div></div>
 <label>Lessons covered</label><label style="font-weight:400"><input type="checkbox" id="w" onchange="cs()"> Entire course</label>
@@ -85,7 +85,7 @@ if(!j.ok){er.textContent=j.error=="login"?"Please sign in again.":(j.error||"Cou
 const L={completed:"Completed online",in_progress:"Studying online",not_started:"In the Hub, not started this course",in_hub_other:"In the Hub, not enrolled in this course",not_enrolled:"Not enrolled online (printed copy or joining later)"};
 function done(j){app.innerHTML=`<div class="card"><h2 style="margin-top:0" class="ok">Report submitted</h2><p class="mu">Here is how each attendee shows in the Learning Hub today.</p>`+
 j.results.map(r=>`<div class="chip"><b>${esc(r.name)}</b><span class="mu">${L[r.status]||""}${r.progress!=null&&r.status!="completed"?" ("+r.progress+"%)":""}</span></div>`).join("")+`</div><button onclick="form()">New report</button>`}
-async function mine(){app.innerHTML=top("m")+'<div class="card">Loading…</div>';
-try{const j=await api("mine");app.innerHTML=top("m")+`<div class="card">${j.items&&j.items.length?j.items.map(s=>`<div class="chip"><span><b>${esc(s.course)}</b><br><span class="mu">${esc(s.date)} · ${esc(s.setting)}, ${esc(s.mode)} · ${s.to==0?"entire course":"lessons "+s.from+"–"+s.to}</span></span><span>${s.n} attended</span></div>`).join(""):"No sessions yet."}</div>`}catch(e){app.innerHTML=top("m")+'<div class="card">Could not load.</div>'}}
+async function mine(){app.innerHTML=tabs_("m")+'<div class="card">Loading…</div>';
+try{const j=await api("mine");app.innerHTML=tabs_("m")+`<div class="card">${j.items&&j.items.length?j.items.map(s=>`<div class="chip"><span><b>${esc(s.course)}</b><br><span class="mu">${esc(s.date)} · ${esc(s.setting)}, ${esc(s.mode)} · ${s.to==0?"entire course":"lessons "+s.from+"–"+s.to}</span></span><span>${s.n} attended</span></div>`).join(""):"No sessions yet."}</div>`}catch(e){app.innerHTML=tabs_("m")+'<div class="card">Could not load.</div>'}}
 if(!GAS)app.innerHTML='<div class="card">Set the Apps Script URL in this file (const GAS).</div>';else if(F)start();else login();
 </script></body></html>
