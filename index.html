@@ -67,7 +67,7 @@ app.innerHTML=tabs_("n")+`<div class="card"><label>Date</label><input id="d" typ
 <label>Lessons covered</label><label style="font-weight:400"><input type="checkbox" id="w" onchange="cs()"> Entire course</label>
 <div class="r" id="rg"><div><input id="f" type="number" min="1" placeholder="From lesson"></div><div><input id="t" type="number" min="1" placeholder="To lesson"></div></div><p class="mu" id="lc"></p></div>
 <div class="card"><label>Who attended?</label><input id="q" placeholder="Type a name to search…" oninput="sr()" autocomplete="off"><div id="sg"></div>
-<div class="r" style="margin-top:8px"><input id="ne" type="email" placeholder="Email (optional, for a new name)"><button class="o" onclick="addNew()">Add as new</button></div><div id="ch"></div></div>
+<input id="ne" type="email" placeholder="Email (optional, for a new name)" style="margin-top:8px"><button class="o" style="width:100%;margin-top:8px" onclick="addNew()">Add as new person</button><div id="ch"></div></div>
 <div class="card"><label>Notes (optional)</label><textarea id="nt" rows="3" placeholder="What was discussed? Any action steps?"></textarea><p class="mu" id="er"></p><button onclick="send()">Submit report</button></div>`;cs();draw()}
 function cs(){const o=$("c").selectedOptions[0],l=o?+o.dataset.l:0,w=$("w").checked;$("rg").style.display=w?"none":"flex";$("lc").textContent=w?"":(l?"This course has "+l+" lessons.":"")}
 function sr(){const q=$("q").value.trim().toLowerCase(),g=$("sg");if(q.length<2){g.innerHTML="";return}
